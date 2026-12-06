@@ -10,6 +10,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 
 import { color } from '@/ds';
+import { SessionProvider } from '@/lib/session';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -23,5 +24,13 @@ export default function RootLayout() {
 
   if (!loaded) return null;
 
-  return <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.background.mainBackground } }} />;
+  return (
+    <SessionProvider>
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.background.mainBackground } }}>
+        <Stack.Screen name="index" options={{ animation: 'fade' }} />
+        <Stack.Screen name="onboarding" options={{ animation: 'fade' }} />
+        <Stack.Screen name="(auth)/phone" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
+      </Stack>
+    </SessionProvider>
+  );
 }

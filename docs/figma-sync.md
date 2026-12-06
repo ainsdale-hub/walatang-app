@@ -26,3 +26,11 @@ The Figma REST Variables API needs an Enterprise plan, so variables are pulled t
 - Colors page hex captions for Red, Blue, Green, Primary don't match the variables.
 - Button Outline: border is 2 px at Default/Focused but 1 px at Hover/Disabled.
 - Button Light: Hover is identical to Default.
+
+## Illustrations and placement (Phase 2)
+
+`design/figma/assets.json` lists each illustration with the screen frame it sits on. `npm run sync:assets`
+exports it as PNG (3x) and reads the node's render bounds relative to that frame, writing both into
+`src/figma/assets.generated.ts`. `<FigmaArt name="…" />` then draws it at exactly that spot, scaled to the
+screen width. Until the first real sync, `npm run sync:assets -- --offline` writes transparent
+placeholders and uses the hand-entered `box` fallbacks.

@@ -1,38 +1,87 @@
 #!/usr/bin/env node
-// Exports images listed in design/figma/assets.json from Figma into assets/figma/.
+// Exports the images listed in design/figma/assets.json from Figma into assets/figma/<name>.png
+// and regenerates src/figma/assets.generated.ts (require() map + exact placement boxes).
+//
 //   FIGMA_TOKEN=<token with file_content:read> npm run sync:assets
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+//   npm run sync:assets -- --offline   # no Figma access: writes transparent placeholders for missing
+//                                      # images and uses the manifest's fallback boxes
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const manifest = JSON.parse(readFileSync(path.join(root, 'design/figma/assets.json'), 'utf8'));
+const { fileKey, scale = 3, assets } = manifest;
+const offline = process.argv.includes('--offline');
 const token = process.env.FIGMA_TOKEN;
-if (!token) {
-  console.error('Set FIGMA_TOKEN (Figma personal access token, scope file_content:read).');
+if (!offline && !token) {
+  console.error('Set FIGMA_TOKEN (Figma personal access token, scope file_content:read), or pass --offline.');
   process.exit(1);
 }
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const { assets } = JSON.parse(readFileSync(path.join(root, 'design/figma/assets.json'), 'utf8'));
+const out = (a) => path.join(root, 'assets/figma', `${a.name}.png`);
+const api = async (p) => {
+  const res = await fetch(`https://api.figma.com/v1/${p}`, { headers: { 'X-Figma-Token': token } });
+  if (!res.ok) throw new Error(`${p}: ${res.status} ${await res.text()}`);
+  return res.json();
+};
+const round = (n) => Math.round(n * 100) / 100;
 
-// Group by file + format + scale so each group is one images API call.
-const groups = new Map();
-for (const a of assets) {
-  const k = `${a.fileKey}|${a.format}|${a.scale ?? 1}`;
-  groups.set(k, [...(groups.get(k) ?? []), a]);
-}
-for (const [k, list] of groups) {
-  const [fileKey, format, scale] = k.split('|');
-  const ids = list.map((a) => a.nodeId).join(',');
-  const res = await fetch(`https://api.figma.com/v1/images/${fileKey}?ids=${ids}&format=${format}&scale=${scale}`, {
-    headers: { 'X-Figma-Token': token },
-  });
-  if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
-  const { images } = await res.json();
-  for (const a of list) {
-    const url = images[a.nodeId];
-    if (!url) throw new Error(`No render for ${a.name} (${a.nodeId})`);
-    const out = path.join(root, 'assets/figma', `${a.name}.${format}`);
-    mkdirSync(path.dirname(out), { recursive: true });
-    writeFileSync(out, Buffer.from(await (await fetch(url)).arrayBuffer()));
-    console.log(`Wrote ${path.relative(root, out)}`);
+const boxes = Object.fromEntries(assets.map((a) => [a.name, a.box ?? null]));
+
+if (offline) {
+  // 1x1 transparent PNG so require() resolves before the first real sync.
+  const blank = Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=',
+    'base64',
+  );
+  for (const a of assets) {
+    if (existsSync(out(a)) && !process.argv.includes('--reset')) continue;
+    mkdirSync(path.dirname(out(a)), { recursive: true });
+    writeFileSync(out(a), blank);
+    console.log(`Placeholder ${path.relative(root, out(a))}`);
+  }
+} else {
+  // Placement: node render bounds (includes blur/shadow overflow, which the PNG export also includes)
+  // relative to the frame's bounding box.
+  const ids = [...new Set(assets.flatMap((a) => [a.nodeId, a.frame].filter(Boolean)))];
+  const { nodes } = await api(`files/${fileKey}/nodes?ids=${ids.join(',')}&depth=1`);
+  for (const a of assets) {
+    if (!a.frame) continue;
+    const n = nodes[a.nodeId]?.document;
+    const f = nodes[a.frame]?.document?.absoluteBoundingBox;
+    const r = n?.absoluteRenderBounds ?? n?.absoluteBoundingBox;
+    if (!r || !f) throw new Error(`No bounds for ${a.name}`);
+    boxes[a.name] = [round(r.x - f.x), round(r.y - f.y), round(r.width), round(r.height)];
+  }
+  for (let i = 0; i < assets.length; i += 50) {
+    const batch = assets.slice(i, i + 50);
+    const { images } = await api(`images/${fileKey}?ids=${batch.map((a) => a.nodeId).join(',')}&format=png&scale=${scale}`);
+    for (const a of batch) {
+      if (!images[a.nodeId]) throw new Error(`No render for ${a.name} (${a.nodeId})`);
+      mkdirSync(path.dirname(out(a)), { recursive: true });
+      writeFileSync(out(a), Buffer.from(await (await fetch(images[a.nodeId])).arrayBuffer()));
+      console.log(`Wrote ${path.relative(root, out(a))}`);
+    }
   }
 }
+
+const lines = assets.map(
+  (a) =>
+    `  ${JSON.stringify(a.name)}: { nodeId: ${JSON.stringify(a.nodeId)}, source: require('../../assets/figma/${a.name}.png'), box: ${JSON.stringify(boxes[a.name])} },`,
+);
+const ts = `// GENERATED by scripts/sync-assets.mjs from design/figma/assets.json. Do not edit by hand.
+/* eslint-disable @typescript-eslint/no-require-imports */
+import type { ImageSourcePropType } from 'react-native';
+
+/** box = [x, y, width, height] in the 375pt-wide Figma frame the art sits on. */
+export type FigmaAsset = { nodeId: string; source: ImageSourcePropType; box: [number, number, number, number] | null };
+
+export const figmaAssets = {
+${lines.join('\n')}
+} satisfies Record<string, FigmaAsset>;
+
+export type FigmaAssetName = keyof typeof figmaAssets;
+`;
+mkdirSync(path.join(root, 'src/figma'), { recursive: true });
+writeFileSync(path.join(root, 'src/figma/assets.generated.ts'), ts);
+console.log('Wrote src/figma/assets.generated.ts');
