@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "walatang-app",
+    "name": "Walatang",
     "slug": "walatang-app",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -20,7 +20,7 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "output": "server",
+      "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [

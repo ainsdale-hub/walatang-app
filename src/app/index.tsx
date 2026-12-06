@@ -1,98 +1,55 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { Button, color, space, Text, type ButtonSize, type ButtonState, type ButtonStyle } from '@/ds';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+// Temporary entry: a DS • W component gallery to review against Figma.
+// Replaced by the splash/onboarding flow in Phase 2.
+const STYLES: ButtonStyle[] = ['filled', 'outline', 'light', 'text'];
+const STATES: ButtonState[] = ['default', 'hover', 'focused', 'disabled'];
+const SIZES: ButtonSize[] = ['extraLarge', 'large', 'medium', 'small', 'extraSmall', 'ultraSmall'];
+
+export default function Gallery() {
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
+    <SafeAreaView style={{ flex: 1 }}>
+      <ScrollView contentContainerStyle={{ padding: space[16], gap: space[16] }}>
+        <Text variant="h5SemiBold">DS • W gallery</Text>
+
+        <Text variant="subtitleSemiBold">Colour</Text>
+        {(['gray', 'primary', 'red', 'green', 'yellow', 'blue'] as const).map((ramp) => (
+          <View key={ramp} style={{ flexDirection: 'row', gap: 4 }}>
+            {Object.entries(color[ramp]).map(([step, hex]) => (
+              <View key={step} style={{ flex: 1, height: 24, borderRadius: 4, backgroundColor: hex }} />
+            ))}
+          </View>
+        ))}
+
+        <Text variant="subtitleSemiBold">Typography</Text>
+        <Text variant="h6SemiBold">H6 SemiBold</Text>
+        <Text variant="subtitleMedium">Subtitle Medium</Text>
+        <Text variant="paragraphMRegular">Paragraph M Regular</Text>
+        <Text variant="paragraphSRegular" color={color.gray[500]}>
+          Paragraph S Regular
+        </Text>
+        <Text variant="captionMMedium">Caption M Medium</Text>
+
+        <Text variant="subtitleSemiBold">Button · style × state</Text>
+        {STYLES.map((s) => (
+          <View key={s} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space[8] }}>
+            {STATES.map((st) => (
+              <Button key={st} variant={s} state={st} size="medium" text={st} />
+            ))}
+          </View>
+        ))}
+
+        <Text variant="subtitleSemiBold">Button · sizes</Text>
+        <View style={{ gap: space[8] }}>
+          {SIZES.map((sz) => (
+            <Button key={sz} size={sz} text={sz} />
+          ))}
+        </View>
+        <Button text="Continue" fullWidth />
+      </ScrollView>
+    </SafeAreaView>
   );
 }
-
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
-});
