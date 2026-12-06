@@ -10,11 +10,11 @@ export const figmaAssets = {
   "onboarding/1-watermark": { nodeId: "262:22016", source: require('../../assets/figma/onboarding/1-watermark.png'), box: [-106,302,449,298] },
   "onboarding/1-glow": { nodeId: "262:22025", source: require('../../assets/figma/onboarding/1-glow.png'), box: [-79,-88,642,642] },
   "onboarding/1-ac-unit": { nodeId: "262:22026", source: require('../../assets/figma/onboarding/1-ac-unit.png'), box: [0,116,375,342] },
-  "onboarding/2-spline": { nodeId: "262:22033", source: require('../../assets/figma/onboarding/2-spline.png'), box: [-65.48,-242.77,510.34,506.16] },
+  "onboarding/2-spline": { nodeId: "262:22033", source: require('../../assets/figma/onboarding/2-spline.png'), box: [-119.14,-268.02,617.67,556.67] },
   "onboarding/2-service-cards": { nodeId: "262:22047", source: require('../../assets/figma/onboarding/2-service-cards.png'), box: [0,340,375,342] },
-  "onboarding/3-spline": { nodeId: "262:21955", source: require('../../assets/figma/onboarding/3-spline.png'), box: [-123.34,171,613.98,619.06] },
-  "onboarding/3-booking": { nodeId: "262:21969", source: require('../../assets/figma/onboarding/3-booking.png'), box: [-24,116,399,342] },
-  "auth/top-blur": { nodeId: "266:9660", source: require('../../assets/figma/auth/top-blur.png'), box: [-229.73,-422.78,844.46,844.46] },
+  "onboarding/3-spline": { nodeId: "262:21955", source: require('../../assets/figma/onboarding/3-spline.png'), box: [-141.01,118.7,649.33,723.67] },
+  "onboarding/3-booking": { nodeId: "262:21969", source: require('../../assets/figma/onboarding/3-booking.png'), box: [-24.08,116,403.67,342] },
+  "auth/top-blur": { nodeId: "266:9660", source: require('../../assets/figma/auth/top-blur.png'), box: [-336.5,-275.89,1058,550.67] },
 } satisfies Record<string, FigmaAsset>;
 
 export type FigmaAssetName = keyof typeof figmaAssets;
