@@ -3,6 +3,11 @@ name: Sync from Figma
 # Needs a repository secret FIGMA_TOKEN (Figma personal access token, scope file_content:read).
 on:
   workflow_dispatch:
+  # Also runs when the asset manifest or this workflow changes on a branch, so a sync can be started
+  # by a push (workflow_dispatch only shows up once the file is on the default branch).
+  push:
+    branches-ignore: ['figma-sync/**']
+    paths: ['design/figma/**', 'scripts/sync-*.mjs', '.github/workflows/figma-sync.yml']
 permissions:
   contents: write
   pull-requests: write
@@ -14,6 +19,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check FIGMA_TOKEN shape (prints only length and prefix)
+        env:
+          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
+        run: |
+          t="$(printf %s "$FIGMA_TOKEN" | tr -d '[:space:]')"
+          echo "length=${#t} prefix=${t:0:5}"
+          code=$(curl -s -o /dev/null -w '%{http_code}' -H "X-Figma-Token: $t" "https://api.figma.com/v1/files/iKlvaU2DFT5t5J4lSgRXyk?depth=1")
+          echo "GET DS file -> $code"
       - run: node scripts/sync-icons.mjs
         env:
           FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}

@@ -96,6 +96,8 @@ export function Button({
         const look = LOOKS[variant][st];
         // Border sits inside the box in Figma, so padding shrinks by the border width.
         const bw = look.borderWidth ?? 0;
+        // Style=Text has no box in DS • W: the label sits flush (e.g. "Resend code now").
+        const flush = variant === 'text';
         return [
           {
             flexDirection: 'row',
@@ -103,8 +105,8 @@ export function Button({
             justifyContent: 'center',
             alignSelf: fullWidth ? 'stretch' : 'flex-start',
             gap: s.gap,
-            paddingHorizontal: (iconOnly ? s.py : s.px) - bw,
-            paddingVertical: s.py - bw,
+            paddingHorizontal: flush ? 0 : (iconOnly ? s.py : s.px) - bw,
+            paddingVertical: flush ? 0 : s.py - bw,
             borderRadius: s.radius,
             backgroundColor: look.bg ?? 'transparent',
             borderColor: look.border,

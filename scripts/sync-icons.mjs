@@ -10,14 +10,17 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const FILE_KEY = 'iKlvaU2DFT5t5J4lSgRXyk'; // DS • W
-const token = process.env.FIGMA_TOKEN;
+// Trim stray whitespace/quotes from a pasted secret. Personal tokens (figd_…) use X-Figma-Token;
+// OAuth tokens (figu_…) use a Bearer header.
+const token = process.env.FIGMA_TOKEN?.trim().replace(/^['"]|['"]$/g, '');
+const authHeaders = token?.startsWith('figu_') ? { Authorization: `Bearer ${token}` } : { 'X-Figma-Token': token };
 if (!token) {
   console.error('Set FIGMA_TOKEN (Figma personal access token, scope file_content:read).');
   process.exit(1);
 }
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const api = async (p) => {
-  const res = await fetch(`https://api.figma.com/v1/${p}`, { headers: { 'X-Figma-Token': token } });
+  const res = await fetch(`https://api.figma.com/v1/${p}`, { headers: authHeaders });
   if (!res.ok) throw new Error(`${p}: ${res.status} ${await res.text()}`);
   return res.json();
 };
@@ -32,10 +35,23 @@ const variantKey = (name) =>
     .map(([k, v]) => `${slug(k)}=${slug(v ?? '')}`)
     .join(',');
 
-// 1. Enumerate icon components (each variant is a component inside a component set).
-const { meta } = await api(`files/${FILE_KEY}/components`);
-const icons = meta.components.filter((c) => c.containing_frame?.containingComponentSet?.name?.match(/^Icon/));
+// 1. Enumerate icon components by walking the DS • W Icon section (node 20:2162, falling back to the
+//    whole Components page 1:3). Uses only file_content:read, so a basic token is enough.
+const walk = (n, out, set = null) => {
+  if (n.type === 'COMPONENT_SET' && /^Icon/.test(n.name)) set = n.name;
+  if (n.type === 'COMPONENT' && set) out.push({ node_id: n.id, name: n.name, set });
+  else if (n.type === 'COMPONENT' && /^Icon/.test(n.name)) out.push({ node_id: n.id, name: '', set: n.name });
+  for (const c of n.children ?? []) walk(c, out, set);
+  return out;
+};
+let icons = [];
+for (const root of ['20:2162', '1:3']) {
+  const { nodes } = await api(`files/${FILE_KEY}/nodes?ids=${root}`);
+  icons = walk(nodes[root]?.document ?? {}, []);
+  if (icons.length) break;
+}
 console.log(`Found ${icons.length} icon variants`);
+if (!icons.length) throw new Error('No icon components found under 20:2162 or 1:3');
 
 // 2. Render SVGs in batches.
 const svgs = {};
@@ -57,7 +73,7 @@ for (let i = 0; i < icons.length; i += 100) {
 // 3. Generate the map: { [iconName]: { [variantKey]: { nodeId, svg } } }
 const map = {};
 for (const c of icons) {
-  const set = c.containing_frame.containingComponentSet.name;
+  const set = c.set;
   (map[slug(set)] ??= {})[variantKey(c.name)] = { nodeId: c.node_id, svg: svgs[c.node_id] ?? '' };
 }
 const out = path.join(root, 'src/ds/icons/generated.ts');
