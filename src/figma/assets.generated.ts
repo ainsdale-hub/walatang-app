@@ -7,14 +7,14 @@ export type FigmaAsset = { nodeId: string; source: ImageSourcePropType; box: [nu
 
 export const figmaAssets = {
   "brand/logo": { nodeId: "262:21949", source: require('../../assets/figma/brand/logo.png'), box: null },
-  "onboarding/1-watermark": { nodeId: "262:22016", source: require('../../assets/figma/onboarding/1-watermark.png'), box: [-106,302,449,298] },
-  "onboarding/1-glow": { nodeId: "262:22025", source: require('../../assets/figma/onboarding/1-glow.png'), box: [-79,-88,642,642] },
+  "onboarding/1-watermark": { nodeId: "262:22016", source: require('../../assets/figma/onboarding/1-watermark.png'), box: [0,302,343,298] },
+  "onboarding/1-glow": { nodeId: "262:22025", source: require('../../assets/figma/onboarding/1-glow.png'), box: [0,0,375,554] },
   "onboarding/1-ac-unit": { nodeId: "262:22026", source: require('../../assets/figma/onboarding/1-ac-unit.png'), box: [0,116,375,342] },
-  "onboarding/2-spline": { nodeId: "262:22033", source: require('../../assets/figma/onboarding/2-spline.png'), box: [-65.48,-242.77,510.34,506.16] },
+  "onboarding/2-spline": { nodeId: "262:22033", source: require('../../assets/figma/onboarding/2-spline.png'), box: [0,0,375,311.61] },
   "onboarding/2-service-cards": { nodeId: "262:22047", source: require('../../assets/figma/onboarding/2-service-cards.png'), box: [0,340,375,342] },
-  "onboarding/3-spline": { nodeId: "262:21955", source: require('../../assets/figma/onboarding/3-spline.png'), box: [-123.34,171,613.98,619.06] },
-  "onboarding/3-booking": { nodeId: "262:21969", source: require('../../assets/figma/onboarding/3-booking.png'), box: [-24,116,399,342] },
-  "auth/top-blur": { nodeId: "266:9660", source: require('../../assets/figma/auth/top-blur.png'), box: [-229.73,-422.78,844.46,844.46] },
+  "onboarding/3-spline": { nodeId: "262:21955", source: require('../../assets/figma/onboarding/3-spline.png'), box: [0,115.49,375,696.51] },
+  "onboarding/3-booking": { nodeId: "262:21969", source: require('../../assets/figma/onboarding/3-booking.png'), box: [0,116,375,342] },
+  "auth/top-blur": { nodeId: "266:9660", source: require('../../assets/figma/auth/top-blur.png'), box: [0,0,375,421.68] },
 } satisfies Record<string, FigmaAsset>;
 
 export type FigmaAssetName = keyof typeof figmaAssets;
