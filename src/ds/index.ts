@@ -4,3 +4,4 @@ export { Button, type ButtonProps, type ButtonSize, type ButtonState, type Butto
 export { Icon, type IconProps } from './Icon';
 export { FOCUS_RING, Input, type InputProps } from './Input';
 export { Toast } from './Toast';
+export { Checkbox } from './Checkbox';

@@ -1,4 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
@@ -35,7 +36,7 @@ export default function Home() {
       </View>
 
       <View style={{ flexDirection: 'row', gap: space[8], paddingHorizontal: space[16], marginTop: 24 }}>
-        <ServiceTile art="home/service-air-conditioning" lines={['Air', 'Conditioning']} />
+        <ServiceTile art="home/service-air-conditioning" lines={['Air', 'Conditioning']} onPress={() => router.push('/services/air-conditioning')} />
         <ServiceTile art="home/service-cleaning" lines={['Cleaning &', 'Pest Control']} />
       </View>
 
