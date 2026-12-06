@@ -1,0 +1,54 @@
+{
+  "$meta": {
+    "source": "Figma DS • W (file iKlvaU2DFT5t5J4lSgRXyk)",
+    "pulledFrom": ["1:2744 Colors", "1:4601 Typography", "1:5770 Button"],
+    "pulledAt": "2026-12-06",
+    "note": "Raw variable values as Figma reports them. Edit only by re-pulling from Figma (see scripts/README.md)."
+  },
+  "color": {
+    "Base/Gray/900": "#141C25", "Base/Gray/800": "#344051", "Base/Gray/700": "#344051", "Base/Gray/600": "#414E62",
+    "Base/Gray/500": "#637083", "Base/Gray/400": "#97A1AF", "Base/Gray/300": "#CED2DA", "Base/Gray/200": "#E4E7EC",
+    "Base/Gray/100": "#F2F4F7", "Base/Gray/50": "#F9FAFB",
+    "Neutral/900": "#0A0A0A", "Neutral/800": "#262626", "Neutral/700": "#404040", "Neutral/600": "#525252",
+    "Neutral/500": "#737373", "Neutral/400": "#A3A3A3", "Neutral/300": "#D4D4D4", "Neutral/200": "#E5E5E5",
+    "Neutral/100": "#F5F5F5", "Neutral/50": "#FAFAFA",
+    "Red/900": "#460809", "Red/800": "#B01111", "Red/700": "#DE1212", "Red/600": "#F62C2C", "Red/500": "#FF4D4D",
+    "Red/400": "#FF6666", "Red/300": "#FF8585", "Red/200": "#FFA3A3", "Red/100": "#FFC2C2", "Red/50": "#FFE5E5",
+    "Error/100": "#FFC2C2",
+    "Blue/900": "#052A43", "Blue/800": "#065986", "Blue/700": "#026AA2", "Blue/600": "#0086C9", "Blue/500": "#0BA5EC",
+    "Blue/400": "#36BFFA", "Blue/300": "#7CD4FD", "Blue/200": "#B9E6FE", "Blue/100": "#E0F2FE", "Blue/50": "#F0F9FF",
+    "Green/900": "#052E23", "Green/800": "#065F46", "Green/700": "#047857", "Green/600": "#059669", "Green/500": "#10B978",
+    "Green/400": "#34D399", "Green/300": "#6EE7B7", "Green/200": "#A7F3D0", "Green/100": "#D1FAE5", "Green/50": "#ECFDF5",
+    "Yellow/900": "#432004", "Yellow/800": "#854D0E", "Yellow/700": "#A16207", "Yellow/600": "#CA8A04", "Yellow/500": "#EAB308",
+    "Yellow/400": "#FACC15", "Yellow/300": "#FDE047", "Yellow/200": "#FEF08A", "Yellow/100": "#FEF9C3", "Yellow/50": "#FEFCE8",
+    "Primary/900": "#053345", "Primary/800": "#155E75", "Primary/700": "#0E7490", "Primary/600": "#0891B2", "Primary/500": "#06B6D4",
+    "Primary/400": "#22D3EE", "Primary/300": "#67E8F9", "Primary/200": "#A5F3FC", "Primary/100": "#CFFAFE", "Primary/50": "#ECFEFF",
+    "Background/Main Background": "#FFFFFF", "Background/Overlay Dark": "#000000", "Background/Overlay Light": "#000000",
+    "Background Colors/bg-0": "#FFFFFF", "Icons/icon-0": "#FFFFFF", "Effects/shadow-button": "#141C250A"
+  },
+  "space": { "padding-none": 0, "padding-4": 4, "padding-6": 6, "padding-8": 8, "padding-10": 10, "padding-12": 12, "padding-16": 16 },
+  "size": { "6": 6, "8": 8, "10": 10, "12": 12, "24": 24, "40": 40, "48": 48, "160": 160 },
+  "radius": { "radius-xs": 6, "radius-s": 8, "radius-m": 10, "radius-l": 12, "radius-xxl": 20 },
+  "typography": {
+    "family": "Inter",
+    "scales": {
+      "H1": { "size": 72, "lineHeight": 80, "letterSpacing": -2 },
+      "H2": { "size": 60, "lineHeight": 72, "letterSpacing": -2 },
+      "H3": { "size": 48, "lineHeight": 60, "letterSpacing": -1 },
+      "H4": { "size": 36, "lineHeight": 44, "letterSpacing": -1 },
+      "H5": { "size": 28, "lineHeight": 36, "letterSpacing": -1 },
+      "H6": { "size": 24, "lineHeight": 32, "letterSpacing": -1 },
+      "Subtitle": { "size": 20, "lineHeight": 28, "letterSpacing": 0 },
+      "Paragraph L": { "size": 18, "lineHeight": 28, "letterSpacing": 0 },
+      "Paragraph M": { "size": 16, "lineHeight": 24, "letterSpacing": 0 },
+      "Paragraph S": { "size": 14, "lineHeight": 20, "letterSpacing": 0 },
+      "Caption M": { "size": 12, "lineHeight": 16, "letterSpacing": 0 },
+      "Caption S": { "size": 10, "lineHeight": 16, "letterSpacing": 0 }
+    },
+    "weights": { "Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700 }
+  },
+  "effect": {
+    "Effects/Shadows/button-shadow": { "type": "DROP_SHADOW", "color": "Effects/shadow-button", "x": 0, "y": 1, "radius": 2, "spread": 0 },
+    "Blur & Depth/Low": { "type": "BACKGROUND_BLUR", "radius": 8 }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$comment": "Images exported from Figma by scripts/sync-assets.mjs into assets/figma/<name>.png. 'frame' is the screen the art sits on: the sync reads the node's render bounds relative to that frame so <FigmaArt> places it exactly. 'box' is the hand-entered fallback used until the first sync.",
+  "fileKey": "74NBBWDXSdWoRihK9y0pxc",
+  "scale": 3,
+  "assets": [
+    { "name": "brand/logo", "nodeId": "262:21949" },
+    { "name": "onboarding/1-watermark", "nodeId": "262:22016", "frame": "262:22015", "box": [-106, 302, 449, 298] },
+    { "name": "onboarding/1-glow", "nodeId": "262:22025", "frame": "262:22015", "box": [-79, -88, 642, 642] },
+    { "name": "onboarding/1-ac-unit", "nodeId": "262:22026", "frame": "262:22015", "box": [0, 116, 375, 342] },
+    { "name": "onboarding/2-spline", "nodeId": "262:22033", "frame": "262:22032", "box": [-65.48, -242.77, 510.34, 506.16] },
+    { "name": "onboarding/2-service-cards", "nodeId": "262:22047", "frame": "262:22032", "box": [0, 340, 375, 342] },
+    { "name": "onboarding/3-spline", "nodeId": "262:21955", "frame": "262:21954", "box": [-123.34, 171, 613.98, 619.06] },
+    { "name": "onboarding/3-booking", "nodeId": "262:21969", "frame": "262:21954", "box": [-24, 116, 399, 342] },
+    { "name": "auth/top-blur", "nodeId": "266:9660", "frame": "266:9659", "box": [-229.73, -422.78, 844.46, 844.46] }
+  ]
+}
