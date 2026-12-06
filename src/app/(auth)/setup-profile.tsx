@@ -21,7 +21,8 @@ export default function ProfileScreen() {
     if (!valid || busy || !phone) return;
     setBusy(true);
     setProfile(await saveProfile({ name: name.trim(), email: email.trim(), phone }));
-    router.replace('/home');
+    // Back to the tabs if sign-in started there (Profile), otherwise replace onboarding.
+    router.dismissTo('/home');
   };
 
   return (

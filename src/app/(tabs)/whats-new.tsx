@@ -5,7 +5,7 @@ import { NavIconButton, TabScreen, TopNav } from '@/components/Screen';
 export default function WhatsNew() {
   return (
     <TabScreen>
-      <TopNav title="What’s New / Inbox" right={<NavIconButton icon="more" variant={{ variant: 'verticalCircle' }} label="More options" />} />
+      <TopNav title="What’s New / Inbox" right={<NavIconButton icon="more" variant={{ variant: 'verticalLine' }} label="More options" />} />
       <EmptyState art="empty/whats-new" title="Nothing new at the Moment" message="When you use our services, you’ll see them here" />
     </TabScreen>
   );

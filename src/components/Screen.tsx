@@ -29,7 +29,7 @@ export function TopNav({ title, right, centered = false }: { title: string; righ
       <Text variant="subtitleBold" color={color.gray[800]} accessibilityRole="header" style={{ flex: 1, textAlign: centered ? 'center' : 'left' }}>
         {title}
       </Text>
-      {right}
+      {right ? <View>{right}</View> : null}
     </View>
   );
 }
