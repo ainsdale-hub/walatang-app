@@ -21,13 +21,15 @@ export type InputProps = Omit<TextInputProps, 'style' | 'editable'> & {
   focused?: boolean;
   /** Centre the value, as in the 40pt verification-code boxes. */
   centered?: boolean;
+  /** Error hint under the field; turns the border Red/500 ("Invalid or Expired Code"). */
+  error?: string;
   style?: StyleProp<ViewStyle>;
 };
 
 export const FOCUS_RING = `0px 0px 0px 2px ${color.icons.icon0}, 0px 0px 0px 4px rgba(6, 182, 212, 0.5)`;
 
 export const Input = forwardRef<TextInputInstance, InputProps>(function Input(
-  { label, leading, disabled = false, focused, centered = false, style, onFocus, onBlur, ...rest },
+  { label, leading, disabled = false, focused, centered = false, error, style, onFocus, onBlur, ...rest },
   ref,
 ) {
   const [hasFocus, setHasFocus] = useState(false);
@@ -59,7 +61,7 @@ export const Input = forwardRef<TextInputInstance, InputProps>(function Input(
           textAlign: centered ? 'center' : 'left',
           backgroundColor: disabled ? color.gray[50] : color.background.mainBackground,
           borderWidth: 1,
-          borderColor: isFocused ? color.primary[500] : color.gray[200],
+          borderColor: error ? color.red[500] : isFocused ? color.primary[500] : color.gray[200],
           borderRadius: radius.m,
           ...(leading ? { borderTopLeftRadius: 0, borderBottomLeftRadius: 0 } : null),
           boxShadow: isFocused ? FOCUS_RING : shadow.button.boxShadow,
@@ -101,6 +103,11 @@ export const Input = forwardRef<TextInputInstance, InputProps>(function Input(
       ) : (
         field
       )}
+      {error ? (
+        <Text variant="paragraphSRegular" color={color.red[500]} accessibilityLiveRegion="polite">
+          {error}
+        </Text>
+      ) : null}
     </View>
   );
 });

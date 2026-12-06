@@ -21,6 +21,9 @@ export const figmaAssets = {
   "home/promo-photo-blur": { nodeId: "212:13826", source: require('../../assets/figma/home/promo-photo-blur.png'), box: [-10,-18,147,202] },
   "empty/activity": { nodeId: "266:12135", source: require('../../assets/figma/empty/activity.png'), box: null },
   "empty/whats-new": { nodeId: "266:12065", source: require('../../assets/figma/empty/whats-new.png'), box: null },
+  "booking/aircond": { nodeId: "212:85046", source: require('../../assets/figma/booking/aircond.png'), box: null },
+  "payment/success": { nodeId: "212:83162", source: require('../../assets/figma/payment/success.png'), box: [101,108,168,168] },
+  "payment/fail": { nodeId: "212:83190", source: require('../../assets/figma/payment/fail.png'), box: [104,108,168,168] },
 } satisfies Record<string, FigmaAsset>;
 
 export type FigmaAssetName = keyof typeof figmaAssets;

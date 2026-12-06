@@ -132,6 +132,32 @@
     {
       "name": "empty/whats-new",
       "nodeId": "266:12065"
+    },
+    {
+      "name": "booking/aircond",
+      "nodeId": "212:85046"
+    },
+    {
+      "name": "payment/success",
+      "nodeId": "212:83162",
+      "frame": "212:83156",
+      "box": [
+        101,
+        108,
+        168,
+        168
+      ]
+    },
+    {
+      "name": "payment/fail",
+      "nodeId": "212:83190",
+      "frame": "212:83183",
+      "box": [
+        104,
+        108,
+        168,
+        168
+      ]
     }
   ]
 }

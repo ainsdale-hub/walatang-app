@@ -24,7 +24,7 @@
     "Primary/900": "#053345", "Primary/800": "#155E75", "Primary/700": "#0E7490", "Primary/600": "#0891B2", "Primary/500": "#06B6D4",
     "Primary/400": "#22D3EE", "Primary/300": "#67E8F9", "Primary/200": "#A5F3FC", "Primary/100": "#CFFAFE", "Primary/50": "#ECFEFF",
     "Background/Main Background": "#FFFFFF", "Background/Overlay Dark": "#000000", "Background/Overlay Light": "#000000",
-    "Background Colors/bg-0": "#FFFFFF", "Icons/icon-0": "#FFFFFF", "Effects/shadow-button": "#141C250A", "Effects/shadow-l": "#141C2514"
+    "Background Colors/bg-0": "#FFFFFF", "Icons/icon-0": "#FFFFFF", "Effects/shadow-button": "#141C250A", "Effects/shadow-l": "#141C2514", "Effects/shadow-s": "#141C2514", "Effects/shadow-xxl": "#141C2540"
   },
   "space": { "padding-none": 0, "padding-4": 4, "padding-6": 6, "padding-8": 8, "padding-10": 10, "padding-12": 12, "padding-16": 16 },
   "size": { "6": 6, "8": 8, "10": 10, "12": 12, "24": 24, "40": 40, "48": 48, "160": 160 },
@@ -50,6 +50,8 @@
   "effect": {
     "Effects/Shadows/button-shadow": { "type": "DROP_SHADOW", "color": "Effects/shadow-button", "x": 0, "y": 1, "radius": 2, "spread": 0 },
     "Effect/Shadow • L": { "type": "DROP_SHADOW", "color": "Effects/shadow-l", "x": 0, "y": 10, "radius": 15, "spread": -3 },
+    "Effect/Shadow • S": { "type": "DROP_SHADOW", "color": "Effects/shadow-s", "x": 0, "y": 1, "radius": 3, "spread": 0 },
+    "Effect/Shadow • XXL": { "type": "DROP_SHADOW", "color": "Effects/shadow-xxl", "x": 0, "y": 25, "radius": 50, "spread": -12 },
     "Blur & Depth/Low": { "type": "BACKGROUND_BLUR", "radius": 8 }
   }
 }

@@ -102,7 +102,9 @@ export const color = {
   },
   "effects": {
     "shadowButton": "#141C250A",
-    "shadowL": "#141C2514"
+    "shadowL": "#141C2514",
+    "shadowS": "#141C2514",
+    "shadowXxl": "#141C2540"
   }
 } as const;
 
@@ -428,6 +430,12 @@ export const shadow = {
   },
   "l": {
     "boxShadow": "0px 10px 15px -3px #141C2514"
+  },
+  "s": {
+    "boxShadow": "0px 1px 3px 0px #141C2514"
+  },
+  "xxl": {
+    "boxShadow": "0px 25px 50px -12px #141C2540"
   }
 } as const;
 
