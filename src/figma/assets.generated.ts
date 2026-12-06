@@ -18,7 +18,7 @@ export const figmaAssets = {
   "home/service-air-conditioning": { nodeId: "212:11656", source: require('../../assets/figma/home/service-air-conditioning.png'), box: null },
   "home/service-cleaning": { nodeId: "212:13402", source: require('../../assets/figma/home/service-cleaning.png'), box: null },
   "home/promo-photo": { nodeId: "212:13825", source: require('../../assets/figma/home/promo-photo.png'), box: [83,0,252,168] },
-  "home/promo-photo-blur": { nodeId: "212:13826", source: require('../../assets/figma/home/promo-photo-blur.png'), box: [0,-8,127,182] },
+  "home/promo-photo-blur": { nodeId: "212:13826", source: require('../../assets/figma/home/promo-photo-blur.png'), box: [-10,-18,147,202] },
   "empty/activity": { nodeId: "266:12135", source: require('../../assets/figma/empty/activity.png'), box: null },
   "empty/whats-new": { nodeId: "266:12065", source: require('../../assets/figma/empty/whats-new.png'), box: null },
 } satisfies Record<string, FigmaAsset>;
