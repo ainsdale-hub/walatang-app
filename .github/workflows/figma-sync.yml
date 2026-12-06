@@ -3,6 +3,11 @@ name: Sync from Figma
 # Needs a repository secret FIGMA_TOKEN (Figma personal access token, scope file_content:read).
 on:
   workflow_dispatch:
+  # Also runs when the asset manifest or this workflow changes on a branch, so a sync can be started
+  # by a push (workflow_dispatch only shows up once the file is on the default branch).
+  push:
+    branches-ignore: ['figma-sync/**']
+    paths: ['design/figma/**', '.github/workflows/figma-sync.yml']
 permissions:
   contents: write
   pull-requests: write
