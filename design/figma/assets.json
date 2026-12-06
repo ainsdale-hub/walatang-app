@@ -3,14 +3,135 @@
   "fileKey": "74NBBWDXSdWoRihK9y0pxc",
   "scale": 3,
   "assets": [
-    { "name": "brand/logo", "nodeId": "262:21949" },
-    { "name": "onboarding/1-watermark", "nodeId": "262:22016", "frame": "262:22015", "box": [-106, 302, 449, 298] },
-    { "name": "onboarding/1-glow", "nodeId": "262:22025", "frame": "262:22015", "box": [-79, -88, 642, 642] },
-    { "name": "onboarding/1-ac-unit", "nodeId": "262:22026", "frame": "262:22015", "box": [0, 116, 375, 342] },
-    { "name": "onboarding/2-spline", "nodeId": "262:22033", "frame": "262:22032", "box": [-65.48, -242.77, 510.34, 506.16] },
-    { "name": "onboarding/2-service-cards", "nodeId": "262:22047", "frame": "262:22032", "box": [0, 340, 375, 342] },
-    { "name": "onboarding/3-spline", "nodeId": "262:21955", "frame": "262:21954", "box": [-123.34, 171, 613.98, 619.06] },
-    { "name": "onboarding/3-booking", "nodeId": "262:21969", "frame": "262:21954", "box": [-24, 116, 399, 342] },
-    { "name": "auth/top-blur", "nodeId": "266:9660", "frame": "266:9659", "box": [-229.73, -422.78, 844.46, 844.46] }
+    {
+      "name": "brand/logo",
+      "nodeId": "262:21949"
+    },
+    {
+      "name": "onboarding/1-watermark",
+      "nodeId": "262:22016",
+      "frame": "262:22015",
+      "box": [
+        -106,
+        302,
+        449,
+        298
+      ]
+    },
+    {
+      "name": "onboarding/1-glow",
+      "nodeId": "262:22025",
+      "frame": "262:22015",
+      "box": [
+        -79,
+        -88,
+        642,
+        642
+      ]
+    },
+    {
+      "name": "onboarding/1-ac-unit",
+      "nodeId": "262:22026",
+      "frame": "262:22015",
+      "box": [
+        0,
+        116,
+        375,
+        342
+      ]
+    },
+    {
+      "name": "onboarding/2-spline",
+      "nodeId": "262:22033",
+      "frame": "262:22032",
+      "box": [
+        -65.48,
+        -242.77,
+        510.34,
+        506.16
+      ]
+    },
+    {
+      "name": "onboarding/2-service-cards",
+      "nodeId": "262:22047",
+      "frame": "262:22032",
+      "box": [
+        0,
+        340,
+        375,
+        342
+      ]
+    },
+    {
+      "name": "onboarding/3-spline",
+      "nodeId": "262:21955",
+      "frame": "262:21954",
+      "box": [
+        -123.34,
+        171,
+        613.98,
+        619.06
+      ]
+    },
+    {
+      "name": "onboarding/3-booking",
+      "nodeId": "262:21969",
+      "frame": "262:21954",
+      "box": [
+        -24,
+        116,
+        399,
+        342
+      ]
+    },
+    {
+      "name": "auth/top-blur",
+      "nodeId": "266:9660",
+      "frame": "266:9659",
+      "box": [
+        -229.73,
+        -422.78,
+        844.46,
+        844.46
+      ]
+    },
+    {
+      "name": "home/service-air-conditioning",
+      "nodeId": "212:11656"
+    },
+    {
+      "name": "home/service-cleaning",
+      "nodeId": "212:13402"
+    },
+    {
+      "name": "home/promo-photo",
+      "nodeId": "212:13825",
+      "frame": "212:13823",
+      "box": [
+        83,
+        0,
+        252,
+        168
+      ]
+    },
+    {
+      "name": "home/promo-photo-blur",
+      "nodeId": "212:13826",
+      "frame": "212:13823",
+      "box": [
+        0,
+        -8,
+        127,
+        182
+      ]
+    },
+    {
+      "name": "empty/activity",
+      "nodeId": "266:12135"
+    },
+    {
+      "name": "empty/whats-new",
+      "nodeId": "266:12065"
+    }
   ]
 }

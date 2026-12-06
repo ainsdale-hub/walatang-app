@@ -8,6 +8,8 @@ type Session = {
   profile: Profile | null;
   setPhone: (p: string) => void;
   setProfile: (p: Profile | null) => void;
+  /** Clears the signed-in user; the app stays usable as a guest. */
+  signOut: () => void;
 };
 
 const Ctx = createContext<Session | null>(null);
@@ -16,7 +18,19 @@ const Ctx = createContext<Session | null>(null);
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [phone, setPhone] = useState<string | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
-  const value = useMemo(() => ({ phone, profile, setPhone, setProfile }), [phone, profile]);
+  const value = useMemo(
+    () => ({
+      phone,
+      profile,
+      setPhone,
+      setProfile,
+      signOut: () => {
+        setPhone(null);
+        setProfile(null);
+      },
+    }),
+    [phone, profile],
+  );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { View } from 'react-native';
@@ -11,6 +11,8 @@ import { useSession } from '@/lib/session';
 /** Vendor/Staff • Get Started (+ Filled), Figma 266:9638 / 266:9659. Shared by every role. */
 export default function PhoneScreen() {
   const { setPhone } = useSession();
+  // From onboarding, closing continues into the app as a guest; from Profile it just goes back.
+  const { from } = useLocalSearchParams<{ from?: string }>();
   const [local, setLocal] = useState('');
   const [busy, setBusy] = useState(false);
   const valid = isValidMyPhone(local);
@@ -29,6 +31,7 @@ export default function PhoneScreen() {
     <AuthScreen
       title="Enter your phone number"
       subtitle="A verification code will be sent to your phone number"
+      onClose={from === 'onboarding' ? () => router.replace('/home') : undefined}
       footer={
         <View style={{ gap: space[8] }}>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 4 }}>
