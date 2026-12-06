@@ -13,14 +13,17 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const manifest = JSON.parse(readFileSync(path.join(root, 'design/figma/assets.json'), 'utf8'));
 const { fileKey, scale = 3, assets } = manifest;
 const offline = process.argv.includes('--offline');
-const token = process.env.FIGMA_TOKEN;
+// Trim stray whitespace/quotes from a pasted secret. Personal tokens (figd_…) use X-Figma-Token;
+// OAuth tokens (figu_…) use a Bearer header.
+const token = process.env.FIGMA_TOKEN?.trim().replace(/^['"]|['"]$/g, '');
+const authHeaders = token?.startsWith('figu_') ? { Authorization: `Bearer ${token}` } : { 'X-Figma-Token': token };
 if (!offline && !token) {
   console.error('Set FIGMA_TOKEN (Figma personal access token, scope file_content:read), or pass --offline.');
   process.exit(1);
 }
 const out = (a) => path.join(root, 'assets/figma', `${a.name}.png`);
 const api = async (p) => {
-  const res = await fetch(`https://api.figma.com/v1/${p}`, { headers: { 'X-Figma-Token': token } });
+  const res = await fetch(`https://api.figma.com/v1/${p}`, { headers: authHeaders });
   if (!res.ok) throw new Error(`${p}: ${res.status} ${await res.text()}`);
   return res.json();
 };

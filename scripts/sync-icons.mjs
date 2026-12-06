@@ -10,14 +10,17 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const FILE_KEY = 'iKlvaU2DFT5t5J4lSgRXyk'; // DS • W
-const token = process.env.FIGMA_TOKEN;
+// Trim stray whitespace/quotes from a pasted secret. Personal tokens (figd_…) use X-Figma-Token;
+// OAuth tokens (figu_…) use a Bearer header.
+const token = process.env.FIGMA_TOKEN?.trim().replace(/^['"]|['"]$/g, '');
+const authHeaders = token?.startsWith('figu_') ? { Authorization: `Bearer ${token}` } : { 'X-Figma-Token': token };
 if (!token) {
   console.error('Set FIGMA_TOKEN (Figma personal access token, scope file_content:read).');
   process.exit(1);
 }
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const api = async (p) => {
-  const res = await fetch(`https://api.figma.com/v1/${p}`, { headers: { 'X-Figma-Token': token } });
+  const res = await fetch(`https://api.figma.com/v1/${p}`, { headers: authHeaders });
   if (!res.ok) throw new Error(`${p}: ${res.status} ${await res.text()}`);
   return res.json();
 };

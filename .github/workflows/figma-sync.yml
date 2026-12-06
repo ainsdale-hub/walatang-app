@@ -19,6 +19,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check FIGMA_TOKEN shape (prints only length and prefix)
+        env:
+          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
+        run: |
+          t="$(printf %s "$FIGMA_TOKEN" | tr -d '[:space:]')"
+          echo "length=${#t} prefix=${t:0:5}"
+          code=$(curl -s -o /dev/null -w '%{http_code}' -H "X-Figma-Token: $t" https://api.figma.com/v1/me)
+          echo "GET /v1/me -> $code"
       - run: node scripts/sync-icons.mjs
         env:
           FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
