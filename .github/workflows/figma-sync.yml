@@ -1,0 +1,35 @@
+name: Sync from Figma
+# Pulls icons and image assets from Figma and opens a PR with the changes.
+# Needs a repository secret FIGMA_TOKEN (Figma personal access token, scope file_content:read).
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/sync-icons.mjs
+        env:
+          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
+      - run: node scripts/sync-assets.mjs
+        env:
+          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
+      - name: Open PR if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "No changes"; exit 0; fi
+          branch="figma-sync/${{ github.run_id }}"
+          git config user.name "figma-sync"
+          git config user.email "figma-sync@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add -A
+          git commit -m "Sync icons and assets from Figma"
+          git push -u origin "$branch"
+          gh pr create --base "${{ github.ref_name }}" --head "$branch" --title "Sync icons and assets from Figma" --body "Automated export from Figma DS • W and the Walatang app file."

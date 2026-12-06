@@ -1,0 +1,7 @@
+{
+  "$comment": "Images exported from Figma by scripts/sync-assets.mjs. Add an entry per illustration/photo a screen needs; run the 'Sync Figma assets' workflow.",
+  "assets": [
+    { "name": "onboarding/customer-1-ac-unit", "fileKey": "74NBBWDXSdWoRihK9y0pxc", "nodeId": "262:22026", "format": "png", "scale": 3 },
+    { "name": "onboarding/w-watermark", "fileKey": "74NBBWDXSdWoRihK9y0pxc", "nodeId": "262:22016", "format": "svg" }
+  ]
+}

@@ -42,7 +42,8 @@
     "tokens": "node scripts/build-tokens.mjs",
     "tokens:check": "node scripts/build-tokens.mjs --check",
     "sync:icons": "node scripts/sync-icons.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "sync:assets": "node scripts/sync-assets.mjs"
   },
   "private": true
 }
