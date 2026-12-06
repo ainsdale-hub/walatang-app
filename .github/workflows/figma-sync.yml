@@ -7,7 +7,7 @@ on:
   # by a push (workflow_dispatch only shows up once the file is on the default branch).
   push:
     branches-ignore: ['figma-sync/**']
-    paths: ['design/figma/**', '.github/workflows/figma-sync.yml']
+    paths: ['design/figma/**', 'scripts/sync-*.mjs', '.github/workflows/figma-sync.yml']
 permissions:
   contents: write
   pull-requests: write

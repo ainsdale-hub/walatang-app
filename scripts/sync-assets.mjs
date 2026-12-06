@@ -44,18 +44,8 @@ if (offline) {
     console.log(`Placeholder ${path.relative(root, out(a))}`);
   }
 } else {
-  // Placement: node render bounds (includes blur/shadow overflow, which the PNG export also includes)
-  // relative to the frame's bounding box.
   const ids = [...new Set(assets.flatMap((a) => [a.nodeId, a.frame].filter(Boolean)))];
-  const { nodes } = await api(`files/${fileKey}/nodes?ids=${ids.join(',')}&depth=1`);
-  for (const a of assets) {
-    if (!a.frame) continue;
-    const n = nodes[a.nodeId]?.document;
-    const f = nodes[a.frame]?.document?.absoluteBoundingBox;
-    const r = n?.absoluteRenderBounds ?? n?.absoluteBoundingBox;
-    if (!r || !f) throw new Error(`No bounds for ${a.name}`);
-    boxes[a.name] = [round(r.x - f.x), round(r.y - f.y), round(r.width), round(r.height)];
-  }
+  const { nodes } = await api(`files/${fileKey}/nodes?ids=${ids.join(',')}`);
   for (let i = 0; i < assets.length; i += 50) {
     const batch = assets.slice(i, i + 50);
     const { images } = await api(`images/${fileKey}?ids=${batch.map((a) => a.nodeId).join(',')}&format=png&scale=${scale}`);
@@ -65,6 +55,32 @@ if (offline) {
       writeFileSync(out(a), Buffer.from(await (await fetch(images[a.nodeId])).arrayBuffer()));
       console.log(`Wrote ${path.relative(root, out(a))}`);
     }
+  }
+  // Placement. The export is unclipped and includes effects (blur), so its size is the PNG size / scale.
+  // Its centre is the centre of the union of the node's and its visible descendants' bounding boxes,
+  // relative to the frame. (absoluteRenderBounds can't be used: it is clipped by the frame.)
+  const union = (n, acc) => {
+    if (n.visible === false) return acc;
+    const b = n.absoluteBoundingBox;
+    if (b) {
+      acc.x1 = Math.min(acc.x1, b.x); acc.y1 = Math.min(acc.y1, b.y);
+      acc.x2 = Math.max(acc.x2, b.x + b.width); acc.y2 = Math.max(acc.y2, b.y + b.height);
+    }
+    for (const c of n.children ?? []) union(c, acc);
+    return acc;
+  };
+  for (const a of assets) {
+    if (!a.frame) continue;
+    const n = nodes[a.nodeId]?.document;
+    const f = nodes[a.frame]?.document?.absoluteBoundingBox;
+    if (!n || !f) throw new Error(`No bounds for ${a.name}`);
+    const u = union(n, { x1: Infinity, y1: Infinity, x2: -Infinity, y2: -Infinity });
+    const png = readFileSync(out(a));
+    const w = png.readUInt32BE(16) / scale;
+    const h = png.readUInt32BE(20) / scale;
+    const cx = (u.x1 + u.x2) / 2 - f.x;
+    const cy = (u.y1 + u.y2) / 2 - f.y;
+    boxes[a.name] = [round(cx - w / 2), round(cy - h / 2), round(w), round(h)];
   }
 }
 
