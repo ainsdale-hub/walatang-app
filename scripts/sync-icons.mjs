@@ -35,10 +35,23 @@ const variantKey = (name) =>
     .map(([k, v]) => `${slug(k)}=${slug(v ?? '')}`)
     .join(',');
 
-// 1. Enumerate icon components (each variant is a component inside a component set).
-const { meta } = await api(`files/${FILE_KEY}/components`);
-const icons = meta.components.filter((c) => c.containing_frame?.containingComponentSet?.name?.match(/^Icon/));
+// 1. Enumerate icon components by walking the DS • W Icon section (node 20:2162, falling back to the
+//    whole Components page 1:3). Uses only file_content:read, so a basic token is enough.
+const walk = (n, out, set = null) => {
+  if (n.type === 'COMPONENT_SET' && /^Icon/.test(n.name)) set = n.name;
+  if (n.type === 'COMPONENT' && set) out.push({ node_id: n.id, name: n.name, set });
+  else if (n.type === 'COMPONENT' && /^Icon/.test(n.name)) out.push({ node_id: n.id, name: '', set: n.name });
+  for (const c of n.children ?? []) walk(c, out, set);
+  return out;
+};
+let icons = [];
+for (const root of ['20:2162', '1:3']) {
+  const { nodes } = await api(`files/${FILE_KEY}/nodes?ids=${root}`);
+  icons = walk(nodes[root]?.document ?? {}, []);
+  if (icons.length) break;
+}
 console.log(`Found ${icons.length} icon variants`);
+if (!icons.length) throw new Error('No icon components found under 20:2162 or 1:3');
 
 // 2. Render SVGs in batches.
 const svgs = {};
@@ -60,7 +73,7 @@ for (let i = 0; i < icons.length; i += 100) {
 // 3. Generate the map: { [iconName]: { [variantKey]: { nodeId, svg } } }
 const map = {};
 for (const c of icons) {
-  const set = c.containing_frame.containingComponentSet.name;
+  const set = c.set;
   (map[slug(set)] ??= {})[variantKey(c.name)] = { nodeId: c.node_id, svg: svgs[c.node_id] ?? '' };
 }
 const out = path.join(root, 'src/ds/icons/generated.ts');
