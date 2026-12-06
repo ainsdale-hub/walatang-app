@@ -86,7 +86,7 @@ export default function Onboarding() {
       </View>
 
       <View style={{ position: 'absolute', left: space[16], right: space[16], bottom: bottomBar - 48 }}>
-        <Button text="Get Started" fullWidth onPress={() => router.push('/phone')} />
+        <Button text="Get Started" fullWidth onPress={() => router.push({ pathname: '/phone', params: { from: 'onboarding' } })} />
       </View>
     </DarkGradient>
   );

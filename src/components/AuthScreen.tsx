@@ -39,7 +39,7 @@ export function AuthScreen({
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Close"
-              onPress={onClose ?? (() => (router.canGoBack() ? router.back() : router.replace('/onboarding')))}
+              onPress={onClose ?? (() => (router.canGoBack() ? router.back() : router.replace('/home')))}
               style={{ width: 40, height: 40, padding: space[8], borderRadius: 100, backgroundColor: color.gray[50] }}>
               <Icon name="close" size={24} color={color.gray[800]} />
             </Pressable>

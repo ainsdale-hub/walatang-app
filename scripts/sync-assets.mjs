@@ -30,6 +30,13 @@ const api = async (p) => {
 const round = (n) => Math.round(n * 100) / 100;
 
 const boxes = Object.fromEntries(assets.map((a) => [a.name, a.box ?? null]));
+// Offline runs keep the boxes a previous real sync measured.
+const indexPath = path.join(root, 'src/figma/assets.generated.ts');
+if (existsSync(indexPath)) {
+  for (const m of readFileSync(indexPath, 'utf8').matchAll(/^\s*"([^"]+)": \{.*box: (\[[^\]]*\]|null) \}/gm)) {
+    if (m[1] in boxes && m[2] !== 'null') boxes[m[1]] = JSON.parse(m[2]);
+  }
+}
 
 if (offline) {
   // 1x1 transparent PNG so require() resolves before the first real sync.

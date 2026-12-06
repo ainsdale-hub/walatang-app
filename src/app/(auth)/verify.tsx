@@ -46,7 +46,8 @@ export default function VerifyScreen() {
         return;
       }
       setProfile(profile);
-      router.replace(profile ? '/home' : '/profile');
+      if (profile) router.dismissTo('/home');
+      else router.replace('/setup-profile');
     });
     return () => {
       live = false;

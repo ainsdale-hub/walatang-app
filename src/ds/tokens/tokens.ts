@@ -101,7 +101,8 @@ export const color = {
     "icon0": "#FFFFFF"
   },
   "effects": {
-    "shadowButton": "#141C250A"
+    "shadowButton": "#141C250A",
+    "shadowL": "#141C2514"
   }
 } as const;
 
@@ -424,6 +425,9 @@ export const typography = {
 export const shadow = {
   "button": {
     "boxShadow": "0px 1px 2px 0px #141C250A"
+  },
+  "l": {
+    "boxShadow": "0px 10px 15px -3px #141C2514"
   }
 } as const;
 
